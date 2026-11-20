@@ -106,6 +106,10 @@
       "environment": {
         "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_PERSONAL_ACCESS_TOKEN}"
       }
+    },
+    "askable-labs": {
+      "type": "remote",
+      "url": "https://spark.platform.askable.com/mcp/participant"
     }
   },
   "autoupdate": "notify",
