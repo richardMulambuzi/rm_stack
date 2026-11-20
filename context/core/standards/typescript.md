@@ -613,9 +613,9 @@ const [language, cfg, provider] = await Promise.all([...])
 
 ## Related Standards
 
-- **OpenCode TypeScript**: `/Users/richardmlambuzi/.config/opencode/context/openagents-repo/standards/opencode-typescript.md` (framework-specific patterns)
-- **Code Quality**: `/Users/richardmlambuzi/.config/opencode/context/core/standards/code-quality.md` (general quality standards)
-- **Test Coverage**: `/Users/richardmlambuzi/.config/opencode/context/core/standards/test-coverage.md` (testing standards)
+- **OpenCode TypeScript**: `~/.config/opencode/context/openagents-repo/standards/opencode-typescript.md` (framework-specific patterns)
+- **Code Quality**: `~/.config/opencode/context/core/standards/code-quality.md` (general quality standards)
+- **Test Coverage**: `~/.config/opencode/context/core/standards/test-coverage.md` (testing standards)
 
 ---
 

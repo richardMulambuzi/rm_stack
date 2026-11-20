@@ -81,7 +81,7 @@ Concrete files/endpoints:
 Don't embed descriptions. Reference paths:
 ```json
 "context_files": [
-  "(example: /Users/richardmlambuzi/.config/opencode/context/development/backend/auth/jwt-patterns.md)"
+  "(example: ~/.config/opencode/context/development/backend/auth/jwt-patterns.md)"
 ]
 ```
 

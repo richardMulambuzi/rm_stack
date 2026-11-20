@@ -68,7 +68,7 @@ You are [doing specific task].
 **Request:** $ARGUMENTS
 
 **Context Loaded:**
-@/Users/richardmlambuzi/.config/opencode/context/core/essential-patterns.md
+@~/.config/opencode/context/core/essential-patterns.md
 @[additional context files]
 
 Execute [task] now.

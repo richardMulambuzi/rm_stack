@@ -21,6 +21,7 @@
  */
 
 import * as fs from "node:fs";
+import * as os from "node:os";
 import * as path from "node:path";
 import { RepositoryScanner } from "./scanner";
 import { SemanticKnowledgeGraph } from "./graph";
@@ -33,7 +34,7 @@ import { OrchestrationGuard } from "./guard";
 // Find project root (look for .opencode, .git, or package.json)
 function findProjectRoot(): string {
   let dir = process.cwd();
-  const homeDir = process.env.HOME || '/Users/richardmlambuzi';
+  const homeDir = os.homedir();
   while (dir !== path.dirname(dir)) {
     if (fs.existsSync(path.join(dir, '.opencode'))) {
       return dir;

@@ -69,7 +69,7 @@
         "npx",
         "-y",
         "@modelcontextprotocol/server-filesystem",
-        "/Users/richardmlambuzi/Movies/OpenMontage"
+        "."
       ],
       "enabled": true,
       "environment": {}
@@ -80,7 +80,7 @@
         "uvx",
         "mcp-server-git",
         "--repository",
-        "/Users/richardmlambuzi/Movies/OpenMontage"
+        "."
       ],
       "enabled": true,
       "environment": {}
@@ -139,16 +139,8 @@
     ]
   },
   "instructions": [
-    "/Users/richardmlambuzi/Documents/Inde Technologies MW LTD/inde_projects/AGENTS.md",
-    "/Users/richardmlambuzi/Documents/Inde Technologies MW LTD/inde_projects/docs/guidelines.md",
-    "/Users/richardmlambuzi/Documents/Inde Technologies MW LTD/inde_projects/.opencode/context/boot/00-agents-protocol.md",
-    "/Users/richardmlambuzi/Documents/Inde Technologies MW LTD/inde_projects/.opencode/context/boot/01-memory-protocol.md",
-    "/Users/richardmlambuzi/Documents/Inde Technologies MW LTD/inde_projects/.opencode/context/boot/02-context-retrieval.md",
-    "/Users/richardmlambuzi/Documents/Inde Technologies MW LTD/inde_projects/.opencode/context/project-intelligence/navigation.md",
-    "/Users/richardmlambuzi/.config/opencode/context/routing-protocol.md",
-    "/Users/richardmlambuzi/.config/opencode/context/engineering-intelligence.md",
-    "/Users/richardmlambuzi/Movies/OpenMontage/notes/hierarchy.md",
-    "/Users/richardmlambuzi/Movies/OpenMontage/AGENTS.md"
+    "~/.config/opencode/context/routing-protocol.md",
+    "~/.config/opencode/context/engineering-intelligence.md"
   ],
   "permission": {
     "edit": "allow",
