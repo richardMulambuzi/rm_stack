@@ -1,5 +1,5 @@
 {
-  "$comment": "Qoreban Model Fabric \u2014 OpenCode Zen free models only. No external-provider fallback is used.",
+  "$comment": "Qoreban Model Fabric — OpenCode free models only (latest free chat models, no external providers).",
   "settings": {
     "cooldown_ms": 600000,
     "unknown_health_policy": "assume_healthy",
@@ -7,45 +7,56 @@
     "top_level_chain": "main",
     "small_model_chain": "lightweight",
     "zen_only": true,
-    "require_probe": true
+    "require_probe": false,
+    "retry": {
+      "maxRetries": 2,
+      "baseDelayMs": 2000,
+      "factor": 2,
+      "maxDelayMs": 30000,
+      "jitter": false
+    }
   },
   "tiers": {
     "T1": {
       "provider": "opencode",
-      "policy": "OpenCode Zen gateway only",
+      "policy": "OpenCode free models only",
       "cost": 0
     }
   },
   "chains": {
     "main": [
-      "opencode/muse-spark-1.3-contributor-free",
-      "opencode/mimo-v2.6-flash-free",
-      "opencode/space-bunny-free",
+      "opencode/deepseek-v4.1-flash-free",
+      "opencode/muse-ember-1.1-free",
+      "opencode/flint-v1.1-free",
       "opencode/nemotron-3.5-lightning-free"
     ],
     "executive": [
-      "opencode/muse-spark-1.3-contributor-free",
-      "opencode/space-bunny-free"
+      "opencode/muse-ember-1.1-free",
+      "opencode/deepseek-v4.1-flash-free"
     ],
     "contract": [
       "opencode/mimo-v2.6-flash-free",
-      "opencode/muse-spark-1.3-contributor-free"
+      "opencode/deepseek-v4.1-flash-free"
     ],
     "high_volume": [
-      "opencode/space-bunny-free",
-      "opencode/muse-spark-1.3-contributor-free"
+      "opencode/flint-v1.1-free",
+      "opencode/hy4-flash-free",
+      "opencode/iceman-free"
     ],
     "deep_analysis": [
-      "opencode/muse-spark-1.3-contributor-free",
-      "opencode/nemotron-3.5-lightning-free"
+      "opencode/deepseek-v4.1-flash-free",
+      "opencode/muse-ember-1.1-free",
+      "opencode/subq-savant-1.4-free"
     ],
     "backend": [
-      "opencode/muse-spark-1.3-contributor-free",
-      "opencode/mimo-v2.6-flash-free"
+      "opencode/deepseek-v4.1-flash-free",
+      "opencode/muse-ember-1.1-free",
+      "opencode/flint-v1.1-free"
     ],
     "design_docs": [
-      "opencode/muse-spark-1.3-contributor-free",
-      "opencode/mimo-v2.6-flash-free"
+      "opencode/muse-ember-1.1-free",
+      "opencode/hy4-flash-free",
+      "opencode/nemotron-3.5-super-vl-free"
     ],
     "lightweight": [
       "opencode/nemotron-3.5-lightning-free",
@@ -83,9 +94,6 @@
     "e2e-tester": {
       "chain": "high_volume"
     },
-    "frontend-dev": {
-      "chain": "high_volume"
-    },
     "state-engineer": {
       "chain": "high_volume"
     },
@@ -112,9 +120,6 @@
     },
     "compliance-engineer": {
       "chain": "deep_analysis"
-    },
-    "backend-dev": {
-      "chain": "backend"
     },
     "auth-engineer": {
       "chain": "backend"
@@ -163,37 +168,90 @@
     }
   },
   "models": {
-    "opencode/muse-spark-1.3-contributor-free": {
+    "opencode/deepseek-v4.1-flash-free": {
+      "role": "zen-coding",
+      "ctx": 200000,
+      "released": "2026-12-14",
+      "strengths": [
+        "coding",
+        "reasoning",
+        "tools"
+      ]
+    },
+    "opencode/muse-ember-1.1-free": {
       "role": "zen-primary",
       "ctx": 1048576,
+      "released": "2026-12-08",
       "strengths": [
         "coding",
         "reasoning",
         "tools",
-        "long-context"
+        "long-context",
+        "multimodal"
       ]
     },
-    "opencode/space-bunny-free": {
-      "role": "zen-agentic",
-      "ctx": 200000,
+    "opencode/subq-savant-1.4-free": {
+      "role": "zen-beta-long-context",
+      "ctx": 4194304,
+      "released": "2026-12-04",
       "strengths": [
-        "agentic",
-        "tools",
+        "long-context",
+        "reasoning"
+      ]
+    },
+    "opencode/flint-v1.1-free": {
+      "role": "zen-fast",
+      "ctx": 262144,
+      "released": "2026-12-02",
+      "strengths": [
+        "fast-operations",
         "implementation"
+      ]
+    },
+    "opencode/hy4-flash-free": {
+      "role": "zen-long-context",
+      "ctx": 1048576,
+      "released": "2026-11-16",
+      "strengths": [
+        "long-context",
+        "tools",
+        "fast-operations"
+      ]
+    },
+    "opencode/iceman-free": {
+      "role": "zen-fast",
+      "ctx": 262144,
+      "released": "2026-11-06",
+      "strengths": [
+        "fast-operations",
+        "implementation"
+      ]
+    },
+    "opencode/nemotron-3.5-super-vl-free": {
+      "role": "zen-vision",
+      "ctx": 1048576,
+      "released": "2026-10-15",
+      "strengths": [
+        "vision",
+        "long-context",
+        "tools"
       ]
     },
     "opencode/mimo-v2.6-flash-free": {
       "role": "zen-fast",
       "ctx": 200000,
+      "released": "2026-09-22",
       "strengths": [
         "fast-operations",
         "lightweight",
-        "contracts"
+        "contracts",
+        "multimodal"
       ]
     },
     "opencode/nemotron-3.5-lightning-free": {
       "role": "zen-light",
       "ctx": 262144,
+      "released": "2026-08-11",
       "strengths": [
         "fast",
         "ops",
@@ -205,5 +263,35 @@
   "speech": {
     "stt": [],
     "tts": []
+  },
+  "resilience": {
+    "maxRetries": 2,
+    "baseDelayMs": 2000,
+    "factor": 2,
+    "maxDelayMs": 30000,
+    "jitter": false,
+    "attemptTimeoutMs": 900000,
+    "heartbeatTimeoutMs": 60000,
+    "loopWindowMs": 30000,
+    "mcpTimeoutMs": 60000,
+    "retryableFailureClasses": [
+      "OUTAGE",
+      "RATE_LIMIT",
+      "TIMEOUT",
+      "EMPTY_RESPONSE"
+    ],
+    "compactThenRetryFailureClasses": [
+      "TOKEN_LIMIT",
+      "CONTEXT_OVERFLOW"
+    ],
+    "poisonPillFailureClasses": [
+      "AUTH",
+      "MALFORMED",
+      "CAPABILITY_GAP",
+      "LOW_QUALITY",
+      "BOUNDARY_BREACH",
+      "HALLUCINATION",
+      "INVALID_INPUT"
+    ]
   }
 }

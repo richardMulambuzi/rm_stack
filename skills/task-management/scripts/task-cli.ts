@@ -1,9 +1,9 @@
-#!/usr/bin/env npx ts-node
+#!/usr/bin/env -S node --experimental-strip-types
 /// <reference types="node" />
 /**
  * Task Management CLI
  *
- * Usage: npx ts-node task-cli.ts <command> [feature] [args...]
+ * Usage: node --experimental-strip-types task-cli.ts <command> [feature] [args...]
  *
  * Commands:
  *   status [feature]              - Show task status summary
@@ -23,12 +23,12 @@
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { RepositoryScanner } from "./scanner";
-import { SemanticKnowledgeGraph } from "./graph";
-import { EventSyncManager } from "./event-sync";
-import { ObservabilityDashboard } from "./dashboard";
-import { TaskPlanner } from "./planner";
-import { OrchestrationGuard } from "./guard";
+import { RepositoryScanner } from "./scanner.ts";
+import { SemanticKnowledgeGraph } from "./graph.ts";
+import { EventSyncManager } from "./event-sync.ts";
+import { ObservabilityDashboard } from "./dashboard.ts";
+import { TaskPlanner } from "./planner.ts";
+import { OrchestrationGuard, MAX_ATTEMPTS_PER_TASK } from "./guard.ts";
 
 
 // Find project root (look for .opencode, .git, or package.json)
@@ -62,7 +62,7 @@ const COMPLETED_DIR = path.join(TASKS_DIR, 'completed');
 const _guard = new OrchestrationGuard(PROJECT_ROOT);
 const _zombies = _guard.scanZombies();
 if (_zombies.length > 0) {
-  console.warn(`⚠  Zombie agents halted and escalated: [${_zombies.join(", ")}]. Check 'guard report'.`);
+  console.warn(`⚠  Zombie agents processed (retry scheduled or escalated): [${_zombies.join(", ")}]. Check 'guard report'.`);
 }
 
 interface Task {
@@ -287,9 +287,13 @@ function cmdBlocked(feature?: string): void {
   }
 }
 
-function cmdComplete(feature: string, seq: string, summary: string): void {
+function cmdComplete(feature: string, seq: string, agentKey: string, summary: string): void {
   if (summary.length > 200) {
     console.log('Error: Summary must be max 200 characters');
+    process.exit(1);
+  }
+  if (!summary.trim()) {
+    console.log('Error: Summary is required');
     process.exit(1);
   }
 
@@ -301,9 +305,16 @@ function cmdComplete(feature: string, seq: string, summary: string): void {
     process.exit(1);
   }
 
+  const owner = subtask.agent_id ?? subtask.suggested_agent;
+  if (owner && owner !== agentKey) {
+    console.log(`Error: ${agentKey} is not the owner of ${feature}/${seq} (owner: ${owner})`);
+    process.exit(1);
+  }
+
   subtask.status = 'completed';
   subtask.completed_at = new Date().toISOString();
   subtask.completion_summary = summary;
+  if (!subtask.agent_id) subtask.agent_id = agentKey;
 
   saveSubtask(feature, subtask);
 
@@ -546,20 +557,26 @@ switch (command) {
     cmdBlocked(args[0]);
     break;
   case 'complete':
-    if (args.length < 3) {
+    if (args.length < 4) {
       console.log('Usage: complete <feature> <seq> <agentKey> "summary"');
       process.exit(1);
     }
-    cmdComplete(args[0], args[1], args.slice(2).join(' '));
-    // Notify guard of completion
-    (new OrchestrationGuard(PROJECT_ROOT)).registerComplete(args[2] ?? 'builder', `${args[0]}/${args[1]}`);
-    // Log event upon completion
-    const eventManager = new EventSyncManager(PROJECT_ROOT);
-    eventManager.publish({
-      sourceAgent: args[2] ?? 'builder',
-      eventType: "task_completed",
-      payload: { feature: args[0], seq: args[1], summary: args.slice(3).join(' ') }
-    });
+    {
+      const feature = args[0];
+      const seq = args[1];
+      const agentKey = args[2];
+      const summary = args.slice(3).join(' ');
+      const taskKey = `${feature}/${seq}`;
+      cmdComplete(feature, seq, agentKey, summary);
+      // Guard completion belongs to the same owner that completed the subtask.
+      _guard.registerComplete(agentKey, taskKey);
+      const eventManager = new EventSyncManager(PROJECT_ROOT);
+      eventManager.publish({
+        sourceAgent: agentKey,
+        eventType: "task_completed",
+        payload: { feature, seq, summary }
+      });
+    }
     break;
   case 'guard':
     const guardInstance = new OrchestrationGuard(PROJECT_ROOT);
@@ -571,29 +588,62 @@ switch (command) {
       else { q.forEach(e => console.log(`  [${e.taskId}] ${e.reason}`)); }
     } else if (args[0] === 'clear' && args[1]) {
       guardInstance.clearEscalation(args[1]);
-      console.log(`Cleared escalation for: ${args[1]}`);
+      console.log(`Cleared escalation and reset retry budget for: ${args[1]}`);
     } else if (args[0] === 'start' && args.length >= 3) {
       // Usage: guard start <agentKey> <taskId> <requestedBy>
       const result = guardInstance.registerStart(args[1], args[2], args[3] ?? 'builder');
       if (!result.allowed) { console.error(`❌ BLOCKED: ${result.reason}`); process.exit(1); }
       else { console.log(`✓ Agent ${args[1]} registered for task ${args[2]}`); }
+    } else if (args[0] === 'fail' && args.length >= 4) {
+      // Usage: guard fail <agentKey> <taskId> <FAILURE_CLASS> [message...]
+      const outcome = guardInstance.recordFailure(args[1], args[2], args[3], args.slice(4).join(' '));
+      if (!outcome.recorded) {
+        console.error(`❌ ${outcome.reason}`);
+        process.exit(1);
+      }
+      if (outcome.escalated) {
+        console.error(`❌ ESCALATED [${outcome.className}]: ${outcome.reason}`);
+      } else {
+        console.log(`⏳ RETRY SCHEDULED [${outcome.className}]: ${outcome.reason}`);
+        console.log(`   attempts=${outcome.attempts}/${MAX_ATTEMPTS_PER_TASK} nextRetryAt=${outcome.nextRetryAt}`);
+      }
+    } else if (args[0] === 'heartbeat' && args.length >= 3) {
+      guardInstance.heartbeat(args[1], args[2]);
+      console.log(`♥ Heartbeat recorded for ${args[1]} on ${args[2]}`);
     } else if (args[0] === 'validate' && args.length >= 3) {
-      // Usage: guard validate <agentKey> <taskId> --files file1,file2
+      // Usage: guard validate <agentKey> <taskId> --files file1,file2 [--artifacts a1,a2]
       const fileIdx = args.indexOf('--files');
       const files = fileIdx >= 0 ? args[fileIdx + 1].split(',') : [];
+      const artIdx = args.indexOf('--artifacts');
+      const artifacts = artIdx >= 0 ? args[artIdx + 1].split(',') : [];
       const result = guardInstance.validateAction({
         agentKey: args[1], taskId: args[2],
-        contextFiles: [], targetFiles: files, consumedArtifacts: []
+        contextFiles: [], targetFiles: files, consumedArtifacts: artifacts
       });
       if (result.violations.length > 0) {
         result.violations.forEach(v => console.error(`❌ ${v}`));
         process.exit(1);
       } else { console.log(`✓ Action validated for ${args[1]}`); }
+    } else if (args[0] === 'complete' && args.length >= 5) {
+      // Usage: guard complete <feature> <seq> <agentKey> <summary...>
+      const feature = args[1];
+      const seq = args[2];
+      const agentKey = args[3];
+      const summary = args.slice(4).join(' ');
+      cmdComplete(feature, seq, agentKey, summary);
+      _guard.registerComplete(agentKey, `${feature}/${seq}`);
+      new EventSyncManager(PROJECT_ROOT).publish({
+        sourceAgent: agentKey,
+        eventType: "task_completed",
+        payload: { feature, seq, summary }
+      });
     } else if (args[0] === 'zombies') {
-      const halted = guardInstance.scanZombies();
-      console.log(halted.length > 0 ? `Halted: [${halted.join(', ')}]` : 'No zombies detected.');
+      const processed = guardInstance.scanZombies();
+      console.log(processed.length > 0
+        ? `Zombies processed (retry scheduled or escalated): [${processed.join(', ')}]`
+        : 'No zombies detected.');
     } else {
-      console.log(`guard subcommands: report | escalations | clear <taskId> | start <agent> <task> <from> | validate <agent> <task> --files f1,f2 | zombies`);
+      console.log(`guard subcommands: report | escalations | clear <taskId> | start <agent> <task> <from> | heartbeat <agent> <task> | fail <agent> <task> <class> [message] | validate <agent> <task> --files f1,f2 [--artifacts a1,a2] | complete <feature> <seq> <agent> <summary> | zombies`);
     }
     break;
   case 'validate':
@@ -631,15 +681,15 @@ switch (command) {
     }
     const planner = new TaskPlanner(PROJECT_ROOT);
     const complexity = planner.estimateComplexity(args);
-    const assignedAgent = planner.routeTask(args);
+    const routed = planner.routeTask(args);
     console.log(`Workload Complexity: ${complexity}/5`);
-    console.log(`Assigned Specialist Agent: ${assignedAgent}`);
+    console.log(`Assigned Specialist Agent: ${routed.agentKey} (${routed.matchedOn})`);
     break;
   default:
     console.log(`
 Task Management CLI
 
-Usage: npx ts-node task-cli.ts <command> [feature] [args...]
+Usage: node --experimental-strip-types task-cli.ts <command> [feature] [args...]
 
 Task files are stored in: .tmp/tasks/{feature-slug}/
 
@@ -659,20 +709,29 @@ Commands:
 
   guard report                      Show full hallucination, loop, and zombie report
   guard escalations                 List pending CEO escalation queue
-  guard clear <taskId>              Remove resolved escalation from queue
+  guard clear <taskId>              Resolve escalation and reset retry budget after intervention
   guard start <agent> <task> <from> Register agent task start (validates chain-of-command)
-  guard validate <agent> <task> --files f1,f2  Validate agent scope before modification
-  guard zombies                     Scan and halt timed-out agents
+  guard heartbeat <agent> <task>    Refresh agent heartbeat (must run every 60s)
+  guard fail <agent> <task> <CLASS> [message]  Record failure; retry with backoff or escalate poison pill
+  guard validate <agent> <task> --files f1,f2 [--artifacts a1,a2]  Validate agent scope before modification
+  guard complete <feature> <seq> <agentKey> "summary"  Mark subtask complete and guard-complete owner
+  guard zombies                     Scan and handle timed-out agents (retry or escalate)
+
+Retry policy: maxRetries=2, baseDelay=2000ms, factor=2, maxDelay=30000ms
+  Attempt timeout=900000ms, heartbeat timeout=60000ms
 
 Examples:
-  npx ts-node task-cli.ts status
-  npx ts-node task-cli.ts next my-feature
-  npx ts-node task-cli.ts guard report
-  npx ts-node task-cli.ts guard start auth-engineer login-feature backend-dev
-  npx ts-node task-cli.ts complete my-feature 02 auth-engineer "Implemented JWT"
-  npx ts-node task-cli.ts guard escalations
-  npx ts-node task-cli.ts dashboard
-  npx ts-node task-cli.ts scan
+  node --experimental-strip-types task-cli.ts status
+  node --experimental-strip-types task-cli.ts guard start auth-engineer login-feature tech-lead
+  node --experimental-strip-types task-cli.ts guard heartbeat auth-engineer login-feature
+  node --experimental-strip-types task-cli.ts guard fail auth-engineer login-feature TIMEOUT "model call timed out"
+  node --experimental-strip-types task-cli.ts guard validate auth-engineer login-feature --files src/Auth.ts
+  node --experimental-strip-types task-cli.ts complete my-feature 02 auth-engineer "Implemented JWT"
+  node --experimental-strip-types task-cli.ts guard report
+  node --experimental-strip-types task-cli.ts guard escalations
+  node --experimental-strip-types task-cli.ts plan src/Login.tsx src/Session.ts
+  node --experimental-strip-types task-cli.ts dashboard
+  node --experimental-strip-types task-cli.ts scan
 `);
 }
 

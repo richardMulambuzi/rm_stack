@@ -74,7 +74,7 @@ const OWNERSHIP_RULES: Array<{
   },
   // ── Frontend Components ───────────────────────────────────────────────────
   {
-    agentKey: "frontend-dev",
+    agentKey: "fe-senior-1",
     patterns: [/component/, /page/, /view/, /screen/, /form/, /\.tsx$/, /\.jsx$/],
     keywords: ["component", "page", "view", "screen", "form", "jsx", "tsx"],
   },
@@ -152,7 +152,7 @@ const OWNERSHIP_RULES: Array<{
   },
   // ── Backend Services (default fallback) ───────────────────────────────────
   {
-    agentKey: "backend-dev",
+    agentKey: "be-senior-1",
     patterns: [/controller/, /service/, /repository/, /api\//, /routes\//, /request\./],
     keywords: ["controller", "service", "repository", "api", "routes"],
   },
@@ -186,26 +186,23 @@ export class TaskPlanner {
     files: string[],
     additionalKeywords: string[] = []
   ): { agentKey: string; matchedOn: string } {
-    const allText = [
-      ...files.map((f) => f.toLowerCase()),
-      ...additionalKeywords.map((k) => k.toLowerCase()),
-    ].join(" ");
+    const keywordsText = additionalKeywords.map((k) => k.toLowerCase()).join(" ");
 
     const scores: Record<string, number> = {};
 
     for (const rule of OWNERSHIP_RULES) {
       let score = 0;
       for (const pattern of rule.patterns) {
-        if (pattern.test(allText)) score += 2;
+        if (files.some((f) => pattern.test(f.toLowerCase())) || pattern.test(keywordsText)) score += 2;
       }
       for (const keyword of rule.keywords) {
-        if (allText.includes(keyword)) score += 1;
+        if (files.some((f) => f.toLowerCase().includes(keyword)) || keywordsText.includes(keyword)) score += 1;
       }
       if (score > 0) scores[rule.agentKey] = (scores[rule.agentKey] ?? 0) + score;
     }
 
     if (Object.keys(scores).length === 0) {
-      return { agentKey: "backend-dev", matchedOn: "default fallback" };
+      return { agentKey: "be-senior-1", matchedOn: "default fallback" };
     }
 
     const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);

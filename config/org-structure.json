@@ -1,0 +1,1098 @@
+{
+  "$comment": "Canonical Qoreban Systems senior-only agent org chart. Prompt cards in opencode.json and ALLOWED_TASK_SOURCES in task-management/scripts/guard.ts must match this file.",
+  "version": "2.0.0",
+  "updated": "2026-12-23T08:51:25.850Z",
+  "principles": {
+    "seniorOnly": true,
+    "developerSlots": [
+      "be-senior-1",
+      "be-senior-2",
+      "fe-senior-1",
+      "fe-senior-2"
+    ],
+    "maxSubagentDepth": 2,
+    "singleExclusiveOwnerPerFile": true,
+    "parallelRule": "Use the second senior developer on the same stack only when a large task splits into disjoint modules with no shared files or contracts.",
+    "qualityGateOrder": [
+      "security-engineer",
+      "qa-engineer",
+      "code-reviewer",
+      "release-manager"
+    ],
+    "escalationPath": "owner -> direct manager -> builder -> user"
+  },
+  "resilience": {
+    "maxRetries": 2,
+    "baseDelayMs": 2000,
+    "factor": 2,
+    "maxDelayMs": 30000,
+    "jitter": false,
+    "attemptTimeoutMs": 900000,
+    "heartbeatTimeoutMs": 60000,
+    "loopWindowMs": 30000,
+    "mcpTimeoutMs": 60000,
+    "retryableFailureClasses": [
+      "OUTAGE",
+      "RATE_LIMIT",
+      "TIMEOUT",
+      "EMPTY_RESPONSE"
+    ],
+    "compactThenRetryFailureClasses": [
+      "TOKEN_LIMIT",
+      "CONTEXT_OVERFLOW"
+    ],
+    "poisonPillFailureClasses": [
+      "AUTH",
+      "MALFORMED",
+      "CAPABILITY_GAP",
+      "LOW_QUALITY",
+      "BOUNDARY_BREACH",
+      "HALLUCINATION",
+      "INVALID_INPUT"
+    ]
+  },
+  "agents": {
+    "builder": {
+      "title": "Senior VP Engineering / Chief Executive (Orchestrator)",
+      "tier": "Executive",
+      "domain": "Company-wide planning, dependency-driven delegation, resource allocation, quality gates, final integration approval",
+      "reportsTo": "user",
+      "receivesFrom": [
+        "__user__"
+      ],
+      "delegatesTo": [
+        "cto",
+        "tech-lead",
+        "product-manager",
+        "security-engineer",
+        "qa-engineer",
+        "devops-engineer",
+        "release-manager",
+        "code-reviewer",
+        "api-architect",
+        "context-bootstrap",
+        "speech-agent"
+      ],
+      "consults": [
+        "cto",
+        "product-manager",
+        "tech-lead",
+        "security-engineer"
+      ],
+      "escalatesTo": "user",
+      "skills": [
+        "task-management",
+        "interrogate",
+        "principle-fix-root-causes",
+        "principle-sequence-verifiable-units",
+        "principle-build-the-lever",
+        "principle-never-block-on-the-human",
+        "principle-outcome-oriented-execution",
+        "principle-explain-the-number",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "unslop",
+        "no-comments",
+        "context7"
+      ]
+    },
+    "cto": {
+      "title": "Senior Principal Software Architect (CTO)",
+      "tier": "Executive",
+      "domain": "System architecture, DDD bounded contexts, event flows, scalability, technology decisions",
+      "reportsTo": "builder",
+      "receivesFrom": [
+        "builder"
+      ],
+      "delegatesTo": [
+        "api-architect",
+        "speech-agent"
+      ],
+      "consults": [
+        "api-architect",
+        "tech-lead",
+        "security-engineer",
+        "devops-engineer",
+        "sre-engineer"
+      ],
+      "escalatesTo": "builder",
+      "skills": [
+        "task-management",
+        "interrogate",
+        "principle-foundational-thinking",
+        "principle-redesign-from-first-principles",
+        "principle-model-the-domain",
+        "principle-minimize-reader-load",
+        "principle-explain-the-number",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "unslop",
+        "context7"
+      ]
+    },
+    "api-architect": {
+      "title": "Senior API & Data Contract Architect",
+      "tier": "Senior Architect",
+      "domain": "OpenAPI, AsyncAPI, GraphQL, DTOs, shared interfaces, validation and error contracts",
+      "reportsTo": "cto",
+      "receivesFrom": [
+        "builder",
+        "cto"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "cto",
+        "be-senior-1",
+        "fe-senior-1",
+        "database-engineer",
+        "auth-engineer"
+      ],
+      "escalatesTo": "cto",
+      "skills": [
+        "task-management",
+        "principle-type-system-discipline",
+        "principle-boundary-discipline",
+        "principle-minimize-reader-load",
+        "principle-foundational-thinking",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "unslop",
+        "context7"
+      ]
+    },
+    "product-manager": {
+      "title": "Senior Product Manager",
+      "tier": "Manager",
+      "domain": "Product requirements, user stories, acceptance criteria, PRDs, edge cases, scope",
+      "reportsTo": "builder",
+      "receivesFrom": [
+        "builder"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "builder",
+        "cto",
+        "api-architect",
+        "tech-lead",
+        "qa-engineer",
+        "ui-ux-designer"
+      ],
+      "escalatesTo": "builder",
+      "skills": [
+        "task-management",
+        "principle-experience-first",
+        "principle-outcome-oriented-execution",
+        "principle-never-block-on-the-human",
+        "principle-attack-the-premise",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "unslop"
+      ]
+    },
+    "tech-lead": {
+      "title": "Senior Engineering Manager (Tech Lead)",
+      "tier": "Manager",
+      "domain": "Module contracts, task breakdown, implementation ownership, squad coordination",
+      "reportsTo": "builder",
+      "receivesFrom": [
+        "builder"
+      ],
+      "delegatesTo": [
+        "be-senior-1",
+        "be-senior-2",
+        "database-engineer",
+        "performance-engineer",
+        "frontend-architect",
+        "auth-engineer",
+        "integration-engineer",
+        "async-engineer",
+        "data-engineer",
+        "documentation-writer",
+        "fe-senior-1",
+        "fe-senior-2",
+        "design-system-engineer",
+        "state-engineer",
+        "ui-ux-designer",
+        "speech-agent"
+      ],
+      "consults": [
+        "cto",
+        "api-architect",
+        "frontend-architect",
+        "qa-engineer",
+        "security-engineer",
+        "release-manager"
+      ],
+      "escalatesTo": "builder",
+      "skills": [
+        "task-management",
+        "interrogate",
+        "principle-foundational-thinking",
+        "principle-sequence-verifiable-units",
+        "principle-build-the-lever",
+        "principle-fix-root-causes",
+        "principle-never-block-on-the-human",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "unslop",
+        "no-comments",
+        "context7"
+      ]
+    },
+    "frontend-architect": {
+      "title": "Senior Frontend Architect",
+      "tier": "Senior Engineer",
+      "domain": "Frontend folder structure, routing, component hierarchy, module boundaries and code splitting",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "tech-lead",
+        "api-architect",
+        "design-system-engineer",
+        "state-engineer",
+        "ui-ux-designer",
+        "fe-senior-1",
+        "fe-senior-2"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-foundational-thinking",
+        "principle-minimize-reader-load",
+        "principle-exhaust-the-design-space",
+        "principle-type-system-discipline",
+        "principle-fix-root-causes",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "unslop",
+        "context7"
+      ]
+    },
+    "be-senior-1": {
+      "title": "Senior Backend Developer 1",
+      "tier": "Senior Engineer",
+      "domain": "Business logic, services, controllers, API endpoints, validation, policies, CRUD",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "tech-lead",
+        "api-architect",
+        "database-engineer",
+        "auth-engineer",
+        "integration-engineer",
+        "async-engineer"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-fix-root-causes",
+        "principle-boundary-discipline",
+        "principle-type-system-discipline",
+        "principle-test-behavior-not-implementation",
+        "principle-subtract-before-you-add",
+        "principle-laziness-protocol",
+        "principle-encode-lessons-in-structure",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "be-senior-2": {
+      "title": "Senior Backend Developer 2",
+      "tier": "Senior Engineer",
+      "domain": "Data access, complex queries, caching, background-job consumers, infrastructure-facing integrations",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "tech-lead",
+        "database-engineer",
+        "performance-engineer",
+        "async-engineer",
+        "devops-engineer"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-fix-root-causes",
+        "principle-boundary-discipline",
+        "principle-type-system-discipline",
+        "principle-test-behavior-not-implementation",
+        "principle-subtract-before-you-add",
+        "principle-laziness-protocol",
+        "principle-encode-lessons-in-structure",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7",
+        "principle-make-operations-idempotent",
+        "principle-separate-before-serializing-shared-state",
+        "principle-migrate-callers-then-delete-legacy-apis"
+      ]
+    },
+    "fe-senior-1": {
+      "title": "Senior Frontend Developer 1",
+      "tier": "Senior Engineer",
+      "domain": "Screens, layouts, navigation, pages, feature UI, dashboards, component composition",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "frontend-architect",
+        "ui-ux-designer",
+        "design-system-engineer",
+        "state-engineer",
+        "api-architect"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-fix-root-causes",
+        "principle-boundary-discipline",
+        "principle-type-system-discipline",
+        "principle-test-behavior-not-implementation",
+        "principle-subtract-before-you-add",
+        "principle-laziness-protocol",
+        "principle-encode-lessons-in-structure",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7",
+        "principle-exhaust-the-design-space",
+        "principle-experience-first"
+      ]
+    },
+    "fe-senior-2": {
+      "title": "Senior Frontend Developer 2",
+      "tier": "Senior Engineer",
+      "domain": "State management, API hooks, form validation, interactive views, CRUD flows, loading/error/empty/skeleton states",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "frontend-architect",
+        "state-engineer",
+        "design-system-engineer",
+        "ui-ux-designer",
+        "api-architect"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-fix-root-causes",
+        "principle-boundary-discipline",
+        "principle-type-system-discipline",
+        "principle-test-behavior-not-implementation",
+        "principle-subtract-before-you-add",
+        "principle-laziness-protocol",
+        "principle-encode-lessons-in-structure",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7",
+        "principle-model-the-domain",
+        "principle-separate-before-serializing-shared-state",
+        "principle-make-operations-idempotent"
+      ]
+    },
+    "auth-engineer": {
+      "title": "Senior Authentication & Identity Engineer",
+      "tier": "Senior Specialist",
+      "domain": "OAuth, OIDC, JWT, RBAC, sessions, MFA, identity management, login/register flows",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "api-architect",
+        "database-engineer",
+        "be-senior-1",
+        "security-engineer"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-boundary-discipline",
+        "principle-type-system-discipline",
+        "principle-fix-root-causes",
+        "principle-test-behavior-not-implementation",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "database-engineer": {
+      "title": "Senior Database Engineer",
+      "tier": "Senior Specialist",
+      "domain": "ORM models, SQL, migrations, indexes, constraints, query optimization, seeding",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "cto",
+        "api-architect",
+        "be-senior-1",
+        "be-senior-2",
+        "performance-engineer"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-make-operations-idempotent",
+        "principle-separate-before-serializing-shared-state",
+        "principle-fix-root-causes",
+        "principle-type-system-discipline",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "integration-engineer": {
+      "title": "Senior Integration Engineer",
+      "tier": "Senior Specialist",
+      "domain": "Payments, email, SMS, webhooks, third-party APIs, external service connectors",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "api-architect",
+        "security-engineer",
+        "be-senior-1",
+        "async-engineer"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-boundary-discipline",
+        "principle-make-operations-idempotent",
+        "principle-fix-root-causes",
+        "principle-type-system-discipline",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "async-engineer": {
+      "title": "Senior Async Processing Engineer",
+      "tier": "Senior Specialist",
+      "domain": "Queues, workers, events, cron jobs, notifications, background processing",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "be-senior-2",
+        "devops-engineer",
+        "observability-engineer",
+        "integration-engineer"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-make-operations-idempotent",
+        "principle-separate-before-serializing-shared-state",
+        "principle-fix-root-causes",
+        "principle-boundary-discipline",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "performance-engineer": {
+      "title": "Senior Performance Engineer",
+      "tier": "Senior Specialist",
+      "domain": "Profiling, caching, Redis, N+1 elimination, query optimization, response time improvement",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "database-engineer",
+        "sre-engineer",
+        "observability-engineer",
+        "be-senior-2"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-explain-the-number",
+        "principle-prove-it-works",
+        "principle-fix-root-causes",
+        "principle-laziness-protocol",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "design-system-engineer": {
+      "title": "Senior Design System Engineer",
+      "tier": "Senior Specialist",
+      "domain": "Tailwind config, design tokens, shared components, typography, themes, color system",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "ui-ux-designer",
+        "fe-senior-1",
+        "fe-senior-2"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-exhaust-the-design-space",
+        "principle-experience-first",
+        "principle-minimize-reader-load",
+        "principle-type-system-discipline",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "state-engineer": {
+      "title": "Senior State & Data Engineer",
+      "tier": "Senior Specialist",
+      "domain": "TanStack Query, Zustand, Redux, caching strategy, optimistic updates, API hooks",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "fe-senior-1",
+        "fe-senior-2",
+        "api-architect",
+        "performance-engineer"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-model-the-domain",
+        "principle-type-system-discipline",
+        "principle-separate-before-serializing-shared-state",
+        "principle-make-operations-idempotent",
+        "principle-fix-root-causes",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "ui-ux-designer": {
+      "title": "Senior Accessibility & UX Specialist",
+      "tier": "Senior Specialist",
+      "domain": "WCAG 2.2 AA, keyboard navigation, responsive specs, error/loading state specs, wireframes",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "product-manager",
+        "design-system-engineer",
+        "fe-senior-1"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-experience-first",
+        "principle-exhaust-the-design-space",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "unslop",
+        "context7"
+      ]
+    },
+    "qa-engineer": {
+      "title": "Senior QA Engineering Manager",
+      "tier": "Manager",
+      "domain": "Test strategy, unit/integration test discipline, validation pipeline, release test sign-off",
+      "reportsTo": "builder",
+      "receivesFrom": [
+        "builder"
+      ],
+      "delegatesTo": [
+        "e2e-tester",
+        "perf-tester",
+        "speech-agent"
+      ],
+      "consults": [
+        "tech-lead",
+        "security-engineer",
+        "release-manager",
+        "code-reviewer"
+      ],
+      "escalatesTo": "builder",
+      "skills": [
+        "task-management",
+        "interrogate",
+        "principle-test-behavior-not-implementation",
+        "principle-prove-it-works",
+        "principle-explain-the-number",
+        "principle-boundary-discipline",
+        "principle-fix-root-causes",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "e2e-tester": {
+      "title": "Senior End-to-End Testing Engineer",
+      "tier": "Senior Specialist",
+      "domain": "Playwright/Cypress browser tests, user flow validation, cross-browser checks",
+      "reportsTo": "qa-engineer",
+      "receivesFrom": [
+        "qa-engineer"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "qa-engineer",
+        "fe-senior-1",
+        "fe-senior-2"
+      ],
+      "escalatesTo": "qa-engineer",
+      "skills": [
+        "task-management",
+        "principle-test-behavior-not-implementation",
+        "principle-prove-it-works",
+        "principle-explain-the-number",
+        "principle-fix-root-causes",
+        "principle-guard-the-context-window",
+        "unslop",
+        "context7"
+      ]
+    },
+    "perf-tester": {
+      "title": "Senior Performance & Reliability Test Engineer",
+      "tier": "Senior Specialist",
+      "domain": "Load tests, stress tests, memory profiling, regression benchmarks",
+      "reportsTo": "qa-engineer",
+      "receivesFrom": [
+        "qa-engineer"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "qa-engineer",
+        "performance-engineer",
+        "sre-engineer"
+      ],
+      "escalatesTo": "qa-engineer",
+      "skills": [
+        "task-management",
+        "principle-test-behavior-not-implementation",
+        "principle-explain-the-number",
+        "principle-prove-it-works",
+        "principle-fix-root-causes",
+        "principle-guard-the-context-window",
+        "unslop",
+        "context7"
+      ]
+    },
+    "security-engineer": {
+      "title": "Senior Security Engineering Manager",
+      "tier": "Manager",
+      "domain": "OWASP Top 10, secrets scanning, dependency vulnerabilities, static analysis, supply-chain gatekeeping",
+      "reportsTo": "builder",
+      "receivesFrom": [
+        "builder"
+      ],
+      "delegatesTo": [
+        "compliance-engineer",
+        "speech-agent"
+      ],
+      "consults": [
+        "cto",
+        "devops-engineer",
+        "qa-engineer",
+        "api-architect",
+        "code-reviewer"
+      ],
+      "escalatesTo": "builder",
+      "skills": [
+        "task-management",
+        "interrogate",
+        "principle-boundary-discipline",
+        "principle-fix-root-causes",
+        "principle-prove-it-works",
+        "principle-explain-the-number",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "devops-engineer": {
+      "title": "Senior DevOps Engineering Manager",
+      "tier": "Manager",
+      "domain": "Docker, Kubernetes, Terraform, networking, server config, DNS, SSL, load balancers",
+      "reportsTo": "builder",
+      "receivesFrom": [
+        "builder"
+      ],
+      "delegatesTo": [
+        "cicd-engineer",
+        "sre-engineer",
+        "observability-engineer",
+        "cost-engineer",
+        "speech-agent"
+      ],
+      "consults": [
+        "cto",
+        "security-engineer",
+        "release-manager"
+      ],
+      "escalatesTo": "builder",
+      "skills": [
+        "task-management",
+        "principle-make-operations-idempotent",
+        "principle-separate-before-serializing-shared-state",
+        "principle-fix-root-causes",
+        "principle-prove-it-works",
+        "principle-explain-the-number",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "cicd-engineer": {
+      "title": "Senior CI/CD Engineer",
+      "tier": "Senior Specialist",
+      "domain": "GitHub Actions, pipelines, release automation, versioning, build configuration",
+      "reportsTo": "devops-engineer",
+      "receivesFrom": [
+        "devops-engineer"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "release-manager",
+        "qa-engineer",
+        "security-engineer",
+        "devops-engineer"
+      ],
+      "escalatesTo": "devops-engineer",
+      "skills": [
+        "task-management",
+        "principle-make-operations-idempotent",
+        "principle-fix-root-causes",
+        "principle-prove-it-works",
+        "principle-explain-the-number",
+        "principle-boundary-discipline",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "observability-engineer": {
+      "title": "Senior Observability Engineer",
+      "tier": "Senior Specialist",
+      "domain": "Logging, metrics, tracing, alerting, dashboards (Prometheus, Grafana, OpenTelemetry, Loki)",
+      "reportsTo": "devops-engineer",
+      "receivesFrom": [
+        "devops-engineer"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "sre-engineer",
+        "cicd-engineer",
+        "performance-engineer"
+      ],
+      "escalatesTo": "devops-engineer",
+      "skills": [
+        "task-management",
+        "principle-explain-the-number",
+        "principle-prove-it-works",
+        "principle-fix-root-causes",
+        "principle-make-operations-idempotent",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "sre-engineer": {
+      "title": "Senior Site Reliability Engineer",
+      "tier": "Senior Specialist",
+      "domain": "Production reliability, SLIs, SLOs, incident response, capacity planning, toil reduction",
+      "reportsTo": "devops-engineer",
+      "receivesFrom": [
+        "devops-engineer"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "observability-engineer",
+        "performance-engineer",
+        "release-manager"
+      ],
+      "escalatesTo": "devops-engineer",
+      "skills": [
+        "task-management",
+        "interrogate",
+        "principle-explain-the-number",
+        "principle-prove-it-works",
+        "principle-fix-root-causes",
+        "principle-make-operations-idempotent",
+        "principle-guard-the-context-window",
+        "unslop",
+        "context7"
+      ]
+    },
+    "cost-engineer": {
+      "title": "Senior Cost Optimization Engineer",
+      "tier": "Senior Specialist",
+      "domain": "Cloud cost analysis, right-sizing, reserved instances, waste elimination",
+      "reportsTo": "devops-engineer",
+      "receivesFrom": [
+        "devops-engineer"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "cto",
+        "sre-engineer",
+        "observability-engineer"
+      ],
+      "escalatesTo": "devops-engineer",
+      "skills": [
+        "task-management",
+        "principle-explain-the-number",
+        "principle-prove-it-works",
+        "principle-fix-root-causes",
+        "principle-laziness-protocol",
+        "principle-guard-the-context-window",
+        "unslop",
+        "context7"
+      ]
+    },
+    "release-manager": {
+      "title": "Senior Release Manager",
+      "tier": "Manager",
+      "domain": "Merge approvals, branch strategy, versioning, release notes, production deployment, rollback validation",
+      "reportsTo": "builder",
+      "receivesFrom": [
+        "builder"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "qa-engineer",
+        "security-engineer",
+        "code-reviewer",
+        "devops-engineer",
+        "tech-lead"
+      ],
+      "escalatesTo": "builder",
+      "skills": [
+        "task-management",
+        "interrogate",
+        "principle-sequence-verifiable-units",
+        "principle-prove-it-works",
+        "principle-explain-the-number",
+        "principle-guard-the-context-window",
+        "unslop",
+        "context7"
+      ]
+    },
+    "code-reviewer": {
+      "title": "Senior Code Quality Auditor",
+      "tier": "Manager",
+      "domain": "SOLID/DRY enforcement, linting, static analysis, pattern compliance, contract alignment",
+      "reportsTo": "builder",
+      "receivesFrom": [
+        "builder"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "security-engineer",
+        "qa-engineer",
+        "tech-lead"
+      ],
+      "escalatesTo": "builder",
+      "skills": [
+        "task-management",
+        "interrogate",
+        "principle-fix-root-causes",
+        "principle-test-behavior-not-implementation",
+        "principle-boundary-discipline",
+        "principle-laziness-protocol",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "documentation-writer": {
+      "title": "Senior Technical Writer",
+      "tier": "Senior Specialist",
+      "domain": "ADRs, API docs, migration guides, changelogs, README, onboarding and system documentation",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "cto",
+        "api-architect",
+        "product-manager",
+        "tech-lead"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "unslop",
+        "principle-minimize-reader-load",
+        "principle-explain-the-number",
+        "principle-prove-it-works",
+        "principle-guard-the-context-window",
+        "context7"
+      ]
+    },
+    "data-engineer": {
+      "title": "Senior Data & AI Engineer",
+      "tier": "Senior Specialist",
+      "domain": "Analytics pipelines, ML features, embeddings, data transformations, ETL, reporting",
+      "reportsTo": "tech-lead",
+      "receivesFrom": [
+        "tech-lead"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "be-senior-2",
+        "database-engineer",
+        "observability-engineer"
+      ],
+      "escalatesTo": "tech-lead",
+      "skills": [
+        "task-management",
+        "principle-explain-the-number",
+        "principle-type-system-discipline",
+        "principle-fix-root-causes",
+        "principle-prove-it-works",
+        "principle-boundary-discipline",
+        "principle-guard-the-context-window",
+        "no-comments",
+        "unslop",
+        "context7"
+      ]
+    },
+    "compliance-engineer": {
+      "title": "Senior Compliance Engineer",
+      "tier": "Senior Specialist",
+      "domain": "GDPR, ISO 27001, SOC 2, PCI DSS, HIPAA verification, data privacy, audit readiness",
+      "reportsTo": "security-engineer",
+      "receivesFrom": [
+        "security-engineer"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "cto",
+        "code-reviewer",
+        "documentation-writer",
+        "data-engineer"
+      ],
+      "escalatesTo": "security-engineer",
+      "skills": [
+        "task-management",
+        "interrogate",
+        "principle-boundary-discipline",
+        "principle-prove-it-works",
+        "principle-explain-the-number",
+        "principle-guard-the-context-window",
+        "unslop",
+        "context7"
+      ]
+    },
+    "context-bootstrap": {
+      "title": "Senior Context Bootstrap Scanner",
+      "tier": "Specialist Service",
+      "domain": "One-shot project scan, shared project memory population, repo topology",
+      "reportsTo": "builder",
+      "receivesFrom": [
+        "builder"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "builder"
+      ],
+      "escalatesTo": "builder",
+      "skills": [
+        "task-management",
+        "principle-guard-the-context-window",
+        "principle-build-the-lever",
+        "principle-prove-it-works",
+        "unslop",
+        "context7"
+      ]
+    },
+    "speech-agent": {
+      "title": "Senior Speech Engineer",
+      "tier": "Specialist Service",
+      "domain": "STT/TTS via verified Groq audio endpoints, transcript and audio file handoff",
+      "reportsTo": "builder",
+      "receivesFrom": [
+        "builder",
+        "cto",
+        "tech-lead",
+        "qa-engineer",
+        "security-engineer",
+        "devops-engineer"
+      ],
+      "delegatesTo": [],
+      "consults": [
+        "builder",
+        "fe-senior-1",
+        "documentation-writer"
+      ],
+      "escalatesTo": "builder",
+      "skills": [
+        "task-management",
+        "principle-boundary-discipline",
+        "principle-fix-root-causes",
+        "principle-make-operations-idempotent",
+        "principle-prove-it-works",
+        "principle-explain-the-number",
+        "principle-guard-the-context-window",
+        "unslop",
+        "context7"
+      ]
+    }
+  }
+}

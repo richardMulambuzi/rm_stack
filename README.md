@@ -2,7 +2,7 @@
 
 An OpenCode agent org that plans like a company and refuses to ship slop.
 
-`rm_stack` is a working OpenCode profile: the agents, context files, skills, commands, and hooks that run a 30+ agent engineering org from one directory. Clone it, run one script, restart OpenCode.
+`rm_stack` is a working OpenCode V2 profile: 34 senior agents, their context files, skills, commands, and hooks that run a 30+ agent engineering org from one directory. Clone it, run one script, restart OpenCode.
 
 ## The problem
 
@@ -35,8 +35,11 @@ The 24 one-line principles in `skills/principle-*` are pstack's, ported verbatim
 | Craft auto-wiring | `context/engineering-intelligence.md` section 7 routes commits through `no-comments`, prose through `unslop`, and risky diffs through `interrogate`. |
 | Pre-commit craft gate | A git hook that hard-blocks any commit whose staged lines contain AI slop or an em dash. |
 | Two installers | `install.sh` puts the profile in place. `install-craft-gate.sh` arms the gate in any repo you own. |
-| Multi-model routing | `plugin/model-router.ts` plus `model-routing.json` bind each agent to a provider chain with failover. |
+| Senior-only org | 34 custom agents. Every role is senior, with four developer slots: `be-senior-1`, `be-senior-2`, `fe-senior-1`, and `fe-senior-2`. |
 | Plan-first org | Global `instructions` force-load the planning, memory, and routing protocol files into every session. |
+| Multi-model routing | `plugins/model-router/index.ts` plus `model-routing.json` bind each agent to healthy free OpenCode models with fallback. |
+| Guarded delegation | `task-management` guard enforces reporting lines, one owner per file, retries with backoff, timeouts, and poison-pill escalation. |
+| MCP servers | Five local servers: `fetch`, `filesystem`, `kogiqa-browser`, `playwright`, and `sequential-thinking`. |
 | Engineering Intelligence | Every task ends with rationale, alternatives considered, risks, and next actions, not just a diff. |
 
 ## Install
@@ -81,17 +84,19 @@ The gate catches vocabulary and punctuation. It cannot judge whether a comment e
 ## What is inside
 
 ```
-opencode.json          agents, permissions, model, subagent depth
-model-routing.json     per-agent provider chains and capabilities
+opencode.json          V2 agents, permissions, MCP, and routing config
+model-routing.json     per-agent free-model chains and retry policy
+config/org-structure.json  canonical org chart, delegation rules, resilience policy
 dcp.jsonc              context compression policy
 context/               protocol files force-loaded into every session
+  agent-operating-protocol.md   org, delegation, retry, and escalation rules
   engineering-intelligence.md   review, reporting, and craft-gate wiring
   routing-protocol.md           model fabric and failover rules
 skills/                30 skill directories, each with SKILL.md
-command/               slash commands
-plugin/model-router.ts binds agents to healthy models at startup
+commands/              slash commands
+plugins/model-router/index.ts  binds agents to healthy models at startup
 tool/env/index.ts      loads .env values into process.env for tools and agents
-scripts/               pre-commit-craft-gate.sh
+scripts/               model-probe.mjs, pre-commit-craft-gate.sh
 install.sh             install the profile (backs up files it overwrites)
 install-craft-gate.sh  install the commit gate into a repo
 verify.sh              check that an install actually landed

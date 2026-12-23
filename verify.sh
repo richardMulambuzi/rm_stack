@@ -44,10 +44,22 @@ else
   bad "context/engineering-intelligence.md missing"
 fi
 
-if [ -f "$DEST/plugin/model-router.ts" ]; then
-  ok "model router plugin present (plugin/model-router.ts)"
+if [ -f "$DEST/plugins/model-router/index.ts" ]; then
+  ok "model router plugin present (plugins/model-router/index.ts)"
 else
-  bad "plugin/model-router.ts missing"
+  bad "plugins/model-router/index.ts missing"
+fi
+
+if [ -f "$DEST/config/org-structure.json" ]; then
+  ok "org registry present (config/org-structure.json)"
+else
+  bad "config/org-structure.json missing"
+fi
+
+if [ -f "$DEST/context/agent-operating-protocol.md" ] && [ -d "$DEST/commands" ]; then
+  ok "agent protocol and commands present"
+else
+  bad "context/agent-operating-protocol.md or commands/ missing"
 fi
 
 if [ -d "$DEST/skills" ]; then
