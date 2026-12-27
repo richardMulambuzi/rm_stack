@@ -17,6 +17,7 @@ Review like a staff engineer. Findings first.
 - Data/migrations: loss, compatibility, rollback.
 - Performance: N+1, unbounded work, hot-path regressions.
 - Tests: missing or false-confidence tests.
+- Evidence: were real checks run? For UI, was there browser/runtime evidence? If not, call it out as a gap.
 
 ## Output
 ```markdown

@@ -13,16 +13,18 @@ Ship safely. Do not merge blind.
 
 ## Workflow
 1. **Scope**: summarize what is shipping and what is not.
-2. **Checks**: run the project's real checks (tests/lint/build) when available. Report results.
-3. **Docs**: update README/changelog/release notes only when the change affects users/operators.
-4. **PR**: craft title/body with problem, change, tests, risks, rollback.
-5. **Land**: prefer merge after required checks/review. Never force-push shared branches without explicit request.
+2. **Checks**: run real checks (tests/lint/build) when available. For rm_stack changes also run `./scripts/verify-repo.sh` and `./verify.sh` (or temp-profile install verify). Report results.
+3. **QA evidence**: include QA/browser evidence for UI changes; for non-UI changes include command/test evidence.
+4. **Docs**: update README/changelog/release notes only when the change affects users/operators.
+5. **PR**: craft title/body with problem, change, tests, risks, rollback.
+6. **Land**: prefer merge after required checks/review. Never force-push shared branches without explicit request.
 
 ## Output
 ```markdown
 ## Ship
 ### What ships
 ### Checks run (or not run)
+### QA evidence
 ### Docs/release notes
 ### Risks / rollback
 ### PR/merge next action

@@ -11,6 +11,7 @@ Explore a few options, then pick one.
 1. State the UI problem and constraints.
 2. Produce 2-3 distinct variants (A/B/C) with layout, copy, component choices, and tradeoffs.
 3. Recommend one variant with reason.
+4. For implemented UI, capture screenshots (Playwright MCP/agent-browser) and do a quick anti-slop/a11y pass (hallmark/web-design-guidelines if available).
 
 ## Output
 For each variant:

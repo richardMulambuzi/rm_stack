@@ -179,6 +179,31 @@
     },
     {
       "action": "shell",
+      "resource": "rm -rf ~*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "sudo rm -rf*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "chmod -R 777*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "curl *| sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "wget *| sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
       "resource": "drop database*",
       "effect": "deny"
     },

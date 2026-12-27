@@ -12,5 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Repo structure gate
         run: bash scripts/verify-repo.sh
+      - name: Skill smoke gate
+        run: bash scripts/smoke-skills.sh
       - name: Craft gate script is executable
         run: test -x scripts/pre-commit-craft-gate.sh
