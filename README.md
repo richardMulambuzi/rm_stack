@@ -34,6 +34,8 @@ The 24 one-line principles in `skills/principle-*` are pstack's, ported verbatim
 | 92 skills | Loaded on demand by the agent, or by name. Includes pstack craft/principles, pstack-inspired analysis/verification skills, gstack-inspired planning/shipping/QA skills, and workflow/dev skills. |
 | Craft auto-wiring | `context/engineering-intelligence.md` section 7 routes commits through `no-comments`, prose through `unslop`, and risky diffs through `interrogate`. |
 | Pre-commit craft gate | A git hook that hard-blocks any commit whose staged lines contain AI slop or an em dash. |
+| Release/CI gate | `scripts/verify-repo.sh` + GitHub Actions check skill frontmatter, README counts, required files, and conflict markers. |
+| Destructive-command guard | `opencode.json` permissions deny/ask on dangerous shell actions (force-push main, hard reset, rm -rf, DB drops, etc.). |
 | Two installers | `install.sh` puts the profile in place. `install-craft-gate.sh` arms the gate in any repo you own. |
 | Senior-only org | 34 custom agents. Every role is senior, with four developer slots: `be-senior-1`, `be-senior-2`, `fe-senior-1`, and `fe-senior-2`. |
 | Plan-first org | Global `instructions` force-load the planning, memory, and routing protocol files into every session. |

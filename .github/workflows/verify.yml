@@ -1,0 +1,16 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repo structure gate
+        run: bash scripts/verify-repo.sh
+      - name: Craft gate script is executable
+        run: test -x scripts/pre-commit-craft-gate.sh

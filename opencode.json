@@ -154,6 +154,31 @@
     },
     {
       "action": "shell",
+      "resource": "git push --force origin main*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push -f origin main*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean -fd*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "kubectl delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "terraform destroy*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
       "resource": "drop database*",
       "effect": "deny"
     },
