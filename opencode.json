@@ -55,7 +55,11 @@
           "-y",
           "@playwright/mcp@latest",
           "--browser",
-          "chrome"
+          "chrome",
+          "--user-data-dir",
+          "C:/Users/IndeTechnologies3/AppData/Local/Temp/pw-profile",
+          "--output-dir",
+          "C:/Users/IndeTechnologies3/AppData/Local/Temp/playwright-mcp"
         ]
       },
       "kogiqa-browser": {
@@ -2677,5 +2681,8 @@
         }
       ]
     }
+  },
+  "worktree": {
+    "directory": "C:/Users/IndeTechnologies3/Desktop/inde_technologies/inde_projects"
   }
 }
