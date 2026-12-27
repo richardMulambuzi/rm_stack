@@ -31,7 +31,7 @@ The 24 one-line principles in `skills/principle-*` are pstack's, ported verbatim
 
 | Feature | What it does |
 |---|---|
-| 65 skills | Loaded on demand by the agent, or by name. Includes pstack craft/principle skills plus `context7`, `task-management`, workflow/dev skills (`caveman`, `diagnosing-bugs`, `grill-me`, `grill-with-docs`, `improve-codebase-architecture`, `tdd`, `to-prd`, `triage`, `typescript-advanced-types`, `vercel-react-best-practices`, `web-design-guidelines`, `shadcn`, `writing-skills`, `find-skills`), and gstack-inspired planning/shipping/QA skills adapted for OpenCode (`office-hours`, `plan-ceo-review`, `plan-eng-review`, `plan-design-review`, `autoplan`, `review`, `ship`, `land-and-deploy`, `document-release`, `retro`, `design-consultation`, `design-shotgun`, `design-html`, `design-motion`, `benchmark`, `canary`, `qa`, `learn`, `context-save`, `context-restore`, `setup-deploy`). |
+| 92 skills | Loaded on demand by the agent, or by name. Includes pstack craft/principles, pstack-inspired analysis/verification skills, gstack-inspired planning/shipping/QA skills, and workflow/dev skills. |
 | Craft auto-wiring | `context/engineering-intelligence.md` section 7 routes commits through `no-comments`, prose through `unslop`, and risky diffs through `interrogate`. |
 | Pre-commit craft gate | A git hook that hard-blocks any commit whose staged lines contain AI slop or an em dash. |
 | Two installers | `install.sh` puts the profile in place. `install-craft-gate.sh` arms the gate in any repo you own. |
@@ -41,6 +41,15 @@ The 24 one-line principles in `skills/principle-*` are pstack's, ported verbatim
 | Guarded delegation | `task-management` guard enforces reporting lines, one owner per file, retries with backoff, timeouts, and poison-pill escalation. |
 | MCP servers | Five local servers: `fetch`, `filesystem`, `kogiqa-browser`, `playwright`, and `sequential-thinking`. |
 | Engineering Intelligence | Every task ends with rationale, alternatives considered, risks, and next actions, not just a diff. |
+
+## Skills (high level)
+
+- **Craft/principles (pstack):** `no-comments`, `unslop`, `interrogate`, `principle-*`, `tdd`, `context7`, `task-management`.
+- **Debug/analysis (pstack-inspired, OpenCode-adapted):** `architect`, `blast-radius`, `correct`, `how`, `why`, `recall`, `reflect`, `show-me-your-work`, `teach`, `technical-writing`, `sharpen`, `reframe`, `benchmark-checklist`.
+- **Exploration/verification (pstack-inspired, OpenCode-adapted):** `arena`, `swarm`, `figure-it-out`, `no-prose`, `in-your-own-words`, `ketchup`, `bro`, `typescript-best-practices`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `statechart`, `setup-pstack`.
+- **Planning/shipping/QA (gstack-inspired, OpenCode-adapted):** `office-hours`, `plan-ceo-review`, `plan-eng-review`, `plan-design-review`, `autoplan`, `review`, `ship`, `land-and-deploy`, `document-release`, `retro`, `design-consultation`, `design-shotgun`, `design-html`, `design-motion`, `benchmark`, `canary`, `qa`, `learn`, `context-save`, `context-restore`, `setup-deploy`.
+- **Workflow/dev:** `caveman`, `diagnosing-bugs`, `find-skills`, `grill-me`, `grill-with-docs`, `improve-codebase-architecture`, `shadcn`, `to-prd`, `triage`, `typescript-advanced-types`, `vercel-react-best-practices`, `web-design-guidelines`, `writing-skills`.
+- **Recommended global companion (optional):** `hallmark` design skill (`npx skills add nutlope/hallmark -g`) and `puppeteer-core` for screenshot capture (`npm i -g puppeteer-core`).
 
 ## Install
 
@@ -92,7 +101,7 @@ context/               protocol files force-loaded into every session
   agent-operating-protocol.md   org, delegation, retry, and escalation rules
   engineering-intelligence.md   review, reporting, and craft-gate wiring
   routing-protocol.md           model fabric and failover rules
-skills/                65 skill directories, each with SKILL.md
+skills/                92 skill directories, each with SKILL.md
 commands/              slash commands (includes review/ship/autoplan/retro/office-hours wrappers)
 plugins/model-router/index.ts  binds agents to healthy models at startup
 tool/env/index.ts      loads .env values into process.env for tools and agents
