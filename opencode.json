@@ -62,23 +62,14 @@
           "C:/Users/IndeTechnologies3/AppData/Local/Temp/playwright-mcp"
         ]
       },
-      "kogiqa-browser": {
+      "fetch": {
         "type": "local",
         "command": [
           "npx",
           "-y",
-          "kogiqa-mcp@latest"
+          "fetch-mcp"
         ],
-        "environment": {}
-      },
-      "fetch": {
-        "type": "local",
-        "command": [
-          "uvx",
-          "mcp-server-fetch"
-        ],
-        "environment": {},
-        "protocol": "2026-07-28"
+        "enabled": true
       },
       "filesystem": {
         "type": "local",

@@ -1,6 +1,6 @@
 ---
 name: qa
-description: QA a changed flow using real checks. Use when the user asks to test a feature, verify a bug fix, or smoke-test UI. Prefer Playwright MCP/KogiQA browser for web flows and project tests for APIs.
+description: QA a changed flow using real checks. Use when the user asks to test a feature, verify a bug fix, or smoke-test UI. Prefer Playwright MCP for web flows and project tests for APIs.
 ---
 
 # QA
@@ -11,7 +11,7 @@ Test the real behavior. No "looks good" without evidence.
 1. Identify changed behavior, acceptance criteria, and risk areas (auth, data mutation, payments, permissions, mobile layout).
 2. Pick the cheapest credible check first:
    - API/logic: existing unit/integration tests, CLI, curl.
-   - Web UI: Playwright MCP (or KogiQA browser) for real flow.
+   - Web UI: Playwright MCP for real flow.
    - Static confidence: typecheck/lint/build when relevant.
 3. For web flows, run a real path:
    - open page -> perform action -> assert visible result/network/resulting state.

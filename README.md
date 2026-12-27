@@ -41,7 +41,7 @@ The 24 one-line principles in `skills/principle-*` are pstack's, ported verbatim
 | Plan-first org | Global `instructions` force-load the planning, memory, and routing protocol files into every session. |
 | Multi-model routing | `plugins/model-router/index.ts` plus `model-routing.json` bind each agent to healthy free OpenCode models with fallback. |
 | Guarded delegation | `task-management` guard enforces reporting lines, one owner per file, retries with backoff, timeouts, and poison-pill escalation. |
-| MCP servers | Five local servers: `fetch`, `filesystem`, `kogiqa-browser`, `playwright`, and `sequential-thinking`. |
+| MCP servers | Four local servers: `fetch`, `filesystem`, `playwright`, and `sequential-thinking`. |
 | Engineering Intelligence | Every task ends with rationale, alternatives considered, risks, and next actions, not just a diff. |
 
 ## Skills (high level)
