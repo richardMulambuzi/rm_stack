@@ -1,1 +1,27 @@
-{}
+{
+  "opencode/deepseek-v4.1-flash-free": {
+    "ok": true,
+    "ms": 11152,
+    "ts": 1798016729056
+  },
+  "opencode/flint-v1.1-free": {
+    "ok": true,
+    "ms": 21436,
+    "ts": 1798016750492
+  },
+  "opencode/mimo-v2.6-flash-free": {
+    "ok": true,
+    "ms": 21016,
+    "ts": 1798016771508
+  },
+  "opencode/muse-ember-1.1-free": {
+    "ok": true,
+    "ms": 4753,
+    "ts": 1798016776261
+  },
+  "opencode/nemotron-3.5-lightning-free": {
+    "ok": true,
+    "ms": 3192,
+    "ts": 1798016779453
+  }
+}
